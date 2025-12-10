@@ -1,146 +1,165 @@
-# ML-Basic-Trainings
 KNN Student Mark Prediction
-KNN Banner Python License
+
+A simple K-Nearest Neighbors (KNN) classification model that predicts whether a student will pass or fail based on the number of courses and time spent studying. A threshold of 25 marks is used to determine pass (1) or fail (0). The project is implemented in a Jupyter Notebook using Python and scikit-learn.
+
 Overview
-This repository contains a Jupyter Notebook demonstrating a simple K-Nearest Neighbors (KNN) classification model to predict whether a student will pass or fail based on their number of courses and study time. The model uses a threshold of 25 marks to determine pass (1) or fail (0).
-The dataset (Student_Marks.csv) includes 100 student records with features:
 
-number_courses: Number of courses taken (integer).
-time_study: Hours spent studying (float).
-Marks: Final marks achieved (float).
+This repository contains a Jupyter Notebook demonstrating a basic KNN classifier trained on a dataset of 100 students. The dataset includes the following features:
 
-The KNN model achieves an accuracy of 95% on the test set.
-Features
+number_courses: Number of courses taken (integer)
 
-Data loading and exploration using Pandas.
-Binary classification (pass/fail) using scikit-learn's KNN.
-Train-test split with 80/20 ratio.
-Model evaluation with accuracy score.
-Visualization of predictions vs. actual values.
+time_study: Hours spent studying (float)
 
-Requirements
-To run the notebook, you'll need:
+Marks: Final marks achieved (float)
 
-Python 3.10+
-Libraries:
-numpy
-pandas
-scikit-learn
-jupyter (for running the notebook)
-
-
-Install dependencies via:
-Bashpip install numpy pandas scikit-learn jupyter
-Dataset
-The dataset (Student_Marks.csv) is a small CSV file with 100 rows and 3 columns. Example rows:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-number_coursestime_studyMarks34.50819.20240.0967.734.........
-A new target column pass_fail is derived:
+A new binary target column, pass_fail, is derived as follows:
 
 1 if Marks >= 25
+
 0 otherwise
 
-Source: (Assuming it's a public dataset; if not, add your source here.)
+The trained KNN model achieves 95% accuracy on the test set.
+
+Features
+
+Data loading and exploration using Pandas
+
+Binary classification (pass/fail) with scikit-learn’s KNN
+
+Train-test split (80/20)
+
+Model evaluation via accuracy score
+
+Visualization of predictions vs. actual values
+
+Requirements
+
+To run this project, you need:
+
+Python 3.10+
+
+Required libraries:
+
+numpy
+
+pandas
+
+scikit-learn
+
+jupyter
+
+Install dependencies:
+
+pip install numpy pandas scikit-learn jupyter
+
+Dataset
+
+The dataset file Student_Marks.csv contains 100 rows and 3 columns.
+
+Example columns:
+
+number_courses   time_study   Marks
+3                4.50         19.20
+5                2.40         40.09
+...
+
+
+The pass_fail target column is generated inside the notebook.
+
+If the dataset originates from an external source, provide it here.
+
 Usage
 
-Clone the repository:Bashgit clone https://github.com/yourusername/knn-student-mark-prediction.git
+Clone the repository:
+
+git clone https://github.com/yourusername/knn-student-mark-prediction.git
 cd knn-student-mark-prediction
-Ensure Student_Marks.csv is in the same directory as the notebook.
-Launch Jupyter Notebook:Bashjupyter notebook
+
+
+Make sure Student_Marks.csv is located in the same directory as the notebook.
+
+Start Jupyter Notebook:
+
+jupyter notebook
+
+
 Open KNN student mark prediction.ipynb and run the cells sequentially.
 The notebook will:
-Load and preprocess the data.
-Train a KNN model (k=3).
-Evaluate on test data.
-Print accuracy and a sample of predictions.
 
+Load and preprocess the dataset
+
+Train a KNN classifier (k=3)
+
+Evaluate model performance
+
+Print accuracy and show prediction samples
 
 Example output:
-textmodel accuracy : 95.0 %
+
+model accuracy : 95.0 %
+
 Model Details
 
-Algorithm: K-Nearest Neighbors (KNN) Classifier.
-Hyperparameters: n_neighbors=3 (default Euclidean distance).
-Training Split: 80% train, 20% test (random_state=42 for reproducibility).
-Features: number_courses, time_study.
-Target: pass_fail (binary).
-Performance: 95% accuracy on test set.
+Algorithm: K-Nearest Neighbors (KNN) Classifier
 
-To experiment:
+Hyperparameters: n_neighbors = 3
 
-Change n_neighbors in the notebook.
-Try different splits or add more features if extending the dataset.
+Distance Metric: Euclidean (default)
+
+Train/Test Split: 80% / 20% (random_state=42)
+
+Features: number_courses, time_study
+
+Target: pass_fail (binary)
+
+Model Accuracy: 95%
+
+Opportunity for experimentation:
+
+Adjust n_neighbors
+
+Modify train-test ratios
+
+Extend dataset with more features
 
 Results
-The model correctly classifies 19 out of 20 test samples (95% accuracy). Here's a snippet of predictions:
+
+The model correctly classifies 19 of 20 test samples (95% accuracy).
+
+Example output snippet:
+
+number_courses   time_study   gercek(pass_fail)   predict
+5                3.19         1                   1
+...
 
 
+Run the notebook for complete results.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-number_coursestime_studygercek(pass_fail)predict53.1970076.04911............
-For full results, run the notebook.
 Contributing
-Contributions are welcome! Feel free to:
 
-Fork the repo.
-Create a feature branch (git checkout -b feature/YourFeature).
-Commit changes (git commit -m 'Add YourFeature').
-Push to the branch (git push origin feature/YourFeature).
-Open a Pull Request.
+Contributions are welcome. To contribute:
 
-Please ensure code follows PEP8 standards and add tests if possible.
+Fork this repository
+
+Create a feature branch:
+
+git checkout -b feature/YourFeature
+
+
+Commit your changes:
+
+git commit -m "Add YourFeature"
+
+
+Push the branch:
+
+git push origin feature/YourFeature
+
+
+Submit a Pull Request
+
+Please ensure code follows PEP8 standards and include tests when possible.
+
 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-Acknowledgments
 
-Built with scikit-learn and Jupyter.
-Dataset: Student Marks Dataset
+This project is licensed under the MIT License. See the LICENSE file for details.
