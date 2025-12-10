@@ -1,165 +1,171 @@
-KNN Student Mark Prediction
+# KNN Student Mark Prediction
 
-A simple K-Nearest Neighbors (KNN) classification model that predicts whether a student will pass or fail based on the number of courses and time spent studying. A threshold of 25 marks is used to determine pass (1) or fail (0). The project is implemented in a Jupyter Notebook using Python and scikit-learn.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10-blue" />
+  <img src="https://img.shields.io/badge/KNN-Classifier-green" />
+  <img src="https://img.shields.io/badge/Accuracy-95%25-success" />
+</p>
 
-Overview
+---
 
-This repository contains a Jupyter Notebook demonstrating a basic KNN classifier trained on a dataset of 100 students. The dataset includes the following features:
+## Overview
 
-number_courses: Number of courses taken (integer)
+This repository contains a Jupyter Notebook demonstrating a simple **K-Nearest Neighbors (KNN)** classification model to predict whether a student will pass or fail based on their number of courses and study time. The model uses a threshold of **25 marks** to determine:
 
-time_study: Hours spent studying (float)
+- **1 → Pass**
+- **0 → Fail**
 
-Marks: Final marks achieved (float)
+The dataset (**Student_Marks.csv**) includes 100 student records with the following features:
 
-A new binary target column, pass_fail, is derived as follows:
+- **number_courses**: Number of courses taken (integer)  
+- **time_study**: Hours spent studying (float)  
+- **Marks**: Final score obtained (float)
 
-1 if Marks >= 25
+The KNN model achieves **95% accuracy** on the test set.
 
-0 otherwise
+---
 
-The trained KNN model achieves 95% accuracy on the test set.
+## Features
 
-Features
+- Data loading and exploration using Pandas  
+- Binary classification (pass/fail) using scikit-learn’s KNN  
+- Train-test split with an 80/20 ratio  
+- Model evaluation with accuracy score  
+- Visualization of predictions vs. actual values  
 
-Data loading and exploration using Pandas
+---
 
-Binary classification (pass/fail) with scikit-learn’s KNN
+## Requirements
 
-Train-test split (80/20)
+To run the notebook, you'll need:
 
-Model evaluation via accuracy score
+- **Python 3.10+**
+- **Libraries:**
+  - numpy  
+  - pandas  
+  - scikit-learn  
+  - jupyter  
 
-Visualization of predictions vs. actual values
+Install dependencies with:
 
-Requirements
-
-To run this project, you need:
-
-Python 3.10+
-
-Required libraries:
-
-numpy
-
-pandas
-
-scikit-learn
-
-jupyter
-
-Install dependencies:
-
+```bash
 pip install numpy pandas scikit-learn jupyter
 
-Dataset
+```
+## Dataset ##
 
-The dataset file Student_Marks.csv contains 100 rows and 3 columns.
+The dataset (Student_Marks.csv) contains 100 rows and 3 columns:
+| number_courses | time_study | Marks  |
+| -------------- | ---------- | ------ |
+| 3              | 4.508      | 19.202 |
+| 4              | 0.096      | 7.734  |
+| ...            | ...        | ...    |
 
-Example columns:
+A new target column pass_fail is derived:
 
-number_courses   time_study   Marks
-3                4.50         19.20
-5                2.40         40.09
-...
+- 1 if Marks >= 25
 
+- 0 otherwise
 
-The pass_fail target column is generated inside the notebook.
+Dataset source: Add your dataset source here if applicable.
 
-If the dataset originates from an external source, provide it here.
+## Usaage ##
+- Clone the *repoistory*:
 
-Usage
-
-Clone the repository:
+```bash
 
 git clone https://github.com/yourusername/knn-student-mark-prediction.git
 cd knn-student-mark-prediction
 
+```
+- Ensure *Student_Marks.csv* is in the same directory as the notebook.
 
-Make sure Student_Marks.csv is located in the same directory as the notebook.
+**Launch Jupyter Notebook:**
 
-Start Jupyter Notebook:
-
+```bash
 jupyter notebook
+```
 
+- Open KNN student mark prediction.ipynb and run the cells sequentially.
 
-Open KNN student mark prediction.ipynb and run the cells sequentially.
-The notebook will:
+### The notebook will:
 
-Load and preprocess the dataset
+- Load and preprocess the data
 
-Train a KNN classifier (k=3)
+- Train a *KNN model (k = 3)*
 
-Evaluate model performance
+- Evaluate on *test data*
 
-Print accuracy and show prediction samples
+- Print *accuracy* and sample predictions
 
-Example output:
-
+#### Example output:
+```bash
 model accuracy : 95.0 %
+```
 
-Model Details
+## Model Details
 
-Algorithm: K-Nearest Neighbors (KNN) Classifier
+- Algorithm: *K-Nearest Neighbors* ```(KNN) ```
 
-Hyperparameters: n_neighbors = 3
+- Hyperparameters: ```n_neighbors = 3 ```
 
-Distance Metric: Euclidean (default)
+- Distance metric: *Euclidean* ```(default)```
 
-Train/Test Split: 80% / 20% (random_state=42)
+- Training *split*: 80% train, 20% test ```(random_state = 42)```
 
-Features: number_courses, time_study
+- Features:``` number_courses, time_study```
 
-Target: pass_fail (binary)
+- Target:``` pass_fail (binary)```
 
-Model Accuracy: 95%
+- Performance: 95% *accuracy* on test set
 
-Opportunity for experimentation:
+## To experiment:
 
-Adjust n_neighbors
+- Change ```n_neighbors```
 
-Modify train-test ratios
+- Try different ```train-test splits```
 
-Extend dataset with more features
+- Add more features if extending the dataset
 
-Results
+- Try different train-test splits
 
-The model correctly classifies 19 of 20 test samples (95% accuracy).
+- Add more features if extending the dataset
 
-Example output snippet:
+# Results
+### The model correctly classifies 19 out of 20 test samples (95% accuracy).
+#### Sample predictions:
 
-number_courses   time_study   gercek(pass_fail)   predict
-5                3.19         1                   1
-...
+| number_courses | time_study | actual(pass_fail) | predict |
+| -------------- | ---------- | ----------------- | ------- |
+| 5              | 3.197      | 0                 | 0       |
+| 7              | 6.049      | 1                 | 1       |
+| ...            | ...        | ...               | ...     |
 
+**Run the notebook to view full results.**
 
-Run the notebook for complete results.
+### Contributing
+#### Contributions are welcome. To contribute:
 
-Contributing
+- Fork the repository
 
-Contributions are welcome. To contribute:
+- Create a feature branch:
 
-Fork this repository
-
-Create a feature branch:
-
+```
 git checkout -b feature/YourFeature
+```
 
+- **Commit your changes:**
 
-Commit your changes:
-
+```
 git commit -m "Add YourFeature"
+```
 
+- **Push the branch:**
 
-Push the branch:
-
+```
 git push origin feature/YourFeature
+```
 
+**Open a Pull Request**
 
-Submit a Pull Request
-
-Please ensure code follows PEP8 standards and include tests when possible.
-
-License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+***Please follow PEP8 standards and add tests when possible.***
